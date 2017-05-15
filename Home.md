@@ -6,5 +6,6 @@ Inhaltsverzeichnis
   - Grundbegriffe
   - Struktur
   - Elemente (Textausgabe, Kommentar)
+* Java - Variablen und einfache Typen
 * Konstruktion eines Algorithmus
 
