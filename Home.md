@@ -17,4 +17,4 @@ Inhaltsverzeichnis
   - Anweisungen
   - Blöcke
   - Programm-Verzweigungen
-
+* switch
