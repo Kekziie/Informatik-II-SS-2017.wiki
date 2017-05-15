@@ -88,6 +88,75 @@ Deklarationen können sich über mehrere Zeilen erstrecken (können auch Komment
 
 **Variablen müssen initialisiert werden -> Anfangswert zugewiesen bekommen**
 
+bei der Deklaration kann gleichzeitig ein initialer Wert zugewiesen werden
+
+    <Datentyp> variable = initialerWert;
+
+### Gültigkeitsbereiche von Variablen
+eine Variable kann am dem Zeitpunkt der Deklaration bis zum Ende der Methode verwendet werden
+
+    int i;
+    i = 3;
+    j = 4; -> Fehler bei Übersetzung, weil Wertzuweisung vor Deklaration 
+
+    int j;
+    j = 6;
+
+Variablen können einer Klasse auch außerhalb von Methoden deklariert werden mithilfe von static
+ 
+-> dadurch verwendbar in der gesamten Klasse
+
+    public class Prog {
+        static int k = 5;
+        public static void main (String[] args) {
+           k = 7;
+           ...
+        }
+    }
+
+## Literale und Konstanten
+### Literale
+* fest definierte konstante Werte
+ - innerhalb von Ausdrücken verwendbar
+* Beispiele: 333, 42, 3.46, true, false, null, ...
+
+### Konstanten
+konstanter Wert während der Programmlaufzeit
+
+Java-Schlüsselwort: final
+
+    final int MAX_COUNT = 10;
+
+Konvention: 
+* Konstanten werden in Groß-Buchstaben geschrieben 
+* bei Zusammensetzung mit Unterstrich zusammengefügt
+
+## Primitive Datentypen
+
+### Eigenschaften
+* besitzen endlichen Wertebereich
+  - definierte Unter- und Obergrenze bei Zahlenbereichen
+  - numerische Variablen besitzen nur beschränkte Genauigkeit
+* besitzen eine festgelegte Anzahl von Werten
+* Bemerkung: Java bietet auch die Möglichkeit eigene Datentypen zu definieren
+* Datentyp String kein primitiver Typ
+
+### Void
+    public static void main (String[] args)
+
+- public static: statische von allen Programmteilen sichtbare Funktion/ Methode
+- void: spezielle Funktion/ Methode _main_ liefern keine Ergebniswerte
+- Rest; Funktion/Mehtode _main_ mit ihren spezifischen Parametern (in Klammern)
+
+
+* spezieller Datentyp -> besitzt keinen Wertebereich
+* Verwendung ausschließlich bei der Deklaration von Funktionen/ Methoden
+  - Festlegung, dass Funktion/ Methode kein Rückgabewert besitzt
+
+
+
+
+
 
 
 
