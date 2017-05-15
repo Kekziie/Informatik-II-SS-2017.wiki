@@ -58,10 +58,21 @@ Erläuterung:
 2. Bedingung erfüllt (Auswertung true): folgende Anweisung wird ausgeführt
 3. Bedingung nicht erfüllt: falls vorhanden, else-Zweig wird ausgeführt
 
-### Intpretation von else
+### Interpretation von else
 * bei geschachtelten Anweisungen ohne Gruppierung wird der else-Zweig immer dem innersten if zugeordnet
 * durch Gruppierungen mit {} kann eine andere Zuordnung erzielt werden
 
 ### Mehrfachauswahl
+Beispiel für 3-fach Auswahl:
+    if (<Bedingung>)
+       <Anweisung1>
+    else if (<Bedingung>)
+       <Anweisung1>
+     else 
+       <Anweisung3>
 
+durch Zusammensetzung mehrerer else-if-Anweisungen können beliebig viele Unterscheidungen getroffen werden
+
+### Wichtig:
+Es wird eine Bedingung nach der anderen ausgewertet, bis ein boolescher Ausdruck true liefert, die zugehörige Anweisung wird danach ausgeführt und die restlichen Bedingungen werden übersprungen
 
