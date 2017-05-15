@@ -109,5 +109,5 @@ Hinweise:
 für komplexe Probleme muss häufig entschieden werden, welcher Programmabschnitt ausgeführt werden soll:
 * einfache Bedingungen: ein Block wird ausgeführt oder nicht (siehe if/else)
 * alternative Auswahl: ein Block oder ein anderer Block wird ausgeführt (siehe if/else)
-* Mehrfachauswahl: einer von vielen Blöcken ausgewählt (siehe Schleifen)
+* Mehrfachauswahl: einer von vielen Blöcken ausgewählt (siehe if/else und Schleifen)
 
