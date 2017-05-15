@@ -105,4 +105,9 @@ Hinweise:
 * innerhalb des Blocks dürfen Größen der umschließenden Blöcke bis zur Ebene der Methode verwendet werden
 * Größen dürfen **nicht** mit demselben Namen neu deklariert werden (unabhängig vom Datentyp)
 
+### Programm-Verzweigungen
+für komplexe Probleme muss häufig entschieden werden, welcher Programmabschnitt ausgeführt werden soll:
+* einfache Bedingungen: ein Block wird ausgeführt oder nicht (siehe if/else)
+* alternative Auswahl: ein Block oder ein anderer Block wird ausgeführt (siehe if/else)
+* Mehrfachauswahl: einer von vielen Blöcken ausgewählt (siehe Schleifen)
 
