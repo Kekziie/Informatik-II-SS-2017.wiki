@@ -12,7 +12,7 @@
 * Index implizit -> braucht keinen Speicher
 
 ## Deklaration, Erzeugung und Initialisierung
-### 1. Deklaration
+### Deklaration
 
     <datentyp>[] <Variable-Name>;
 
@@ -30,7 +30,7 @@ Beispiel:
     String[] wordList;
     float[]  prices; 
 
-### 2. Erzeugung
+### Erzeugung
 Reservieren des notwendigen Speichers (Festlegen der Länge)
 
     <Array-Variable> = new <Datentyp>[<Laenge>];
@@ -52,7 +52,7 @@ Beispiel:
 
 Hinweis: Typen müssen paarweise übereinstimmen!
     
-### 3. Zugriff auf Elemente
+### Zugriff auf Elemente
 
     <Variablen-Name> [<Indes-Wert>]
 
@@ -88,3 +88,48 @@ Beispiel:
 
     a[laenge - 1] = 2;      // OK
     a[laenge]     = 15;     // liefert Laufzeitfehler
+
+### Varianten für Generierung/ Initialisierung
+* bei Erzeugung wird den einzelnen Elementen der Standardwert des Datentyps zugewiesen
+* verschiedene Formen der Generierung möglich
+
+Beispiel:
+
+    String[] s = new String[5];  // Erzeugung eines Arrays bei der Deklaration der Array Variable
+
+    int[] primes = { 2, 3, 5, 7, 11};  // Erzeugung durch Angabe der Elementenmenge in geschweiften Klammern {}
+                                       // Werte können beliebige Konstanten, Variablen oder beliebige Ausdrücke sein
+                                       // Länge wird automatisch ermittelt
+    int[] prime = new int[] { 2, 3, 5, 7, 11}; 
+
+### Referenz-/ Zeigervariable
+* bei Deklaration einer Variable vom Array Typ wird nur eine Referenz auf das Datenobjekt festgelegt
+* durch Operator new wird Speicherplatz für das Feld angefordert/ reserviert
+  - Element erhalten zunächst einen Initialwert (wenn keine Werte explizit durch eine Initialisierung zugewiesen wurden)
+* mit einer expliziten Initialisierung werden Werte an Feldelemente zugewiesen
+* Initialisierung müssen gleichzeitig mit Deklaration oder Generierung durch den Konstruktor erfolgen
+
+Beispiel:
+
+    int[] binom;
+    binom = new int[] {1, 4, 6, 4, 1};
+
+oder
+
+    int[] binom = {1, 4, 6, 4, 1};
+
+Verhalten der Referenz für Array und für normale Variablen identisch:
+
+ -> Sie sind nach der ersten Zuweisung verwendbar
+
+Beispiel:
+
+    int[] list;
+    int arg,
+        len;
+
+    len = list.length;  // ergibt Compiler-Fehler: list existiert nicht
+
+    list = new int[3]
+    list[0] = arg;      // ergibt Compiler-Fehler: arg besitzt keinen Wert
+                          
