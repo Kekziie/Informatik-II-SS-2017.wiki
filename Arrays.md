@@ -228,3 +228,88 @@ Hinweis: Java biete eine vordefinierte Funktion, die in der Klasse System deklar
                                   Object destArray, int destStartIndex, int count)
 
 ### for-each Schleifen für Arrays
+   
+    for (<Basis-Typ> item : anArray ) {
+       ...      // Verarbeitung von item
+    }
+
+Erläuterung:
+* item: Kontroll-Variable der Schleife
+  - Hinweis: Kontroll-Variable muss in einer for-each Anweisung in der Schleife definiert werden!
+* <Basis-Typ>: Basistyp des Arrays
+
+Beispiel:
+  
+    double[] arr = new double[512];
+
+    double sum = 0;
+    for ( double item : arr ) {
+       if ( item > 0 )
+         sum = sum + item;
+     }
+
+# mehrdimensionale Arrays
+## Zweidimensionale Arrays
+### Deklaration einer Zeigervariable
+
+    <datentyp>[][] <Variablen-Name>;
+
+Erläutertung:
+* <Variablen-Name> : Vereinbarung einer Zeigervariable
+
+Beispiel:
+
+    int[][] mat;
+
+### Generierung eines Datenobjekts
+
+     mat = new int[3][4];
+
+Hinweis: Deklaration und Generierung kann wieder zusammen gefasst werden
+
+    int[][] mat = new int[3][4];
+
+### Struktur
+* Anweisung mat = new int[3][4] generiert ein Datenobjekt
+  - ein Array von Arrays von int Werte
+* Elemente des Datenobjekts mit Wert 0 initialisiert
+* Datenstruktur/Verweise = Matrix/Gitter 
+
+### Initialisierung
+Die Initialisierung muss gleichzeitig mit der Deklaration oder der Generierung durch den Konstruktor erfolgen. Dabei werden die Werte für jede weiter Dimension erneut in geschweiften Klammern geschlossen.
+
+Beispiel:
+
+    int[][] multiDim;
+
+    // Initialisierung entspricht int[3][2]
+    multDim = new int[][] { {5 , 7}, {3 , 6}, {7 , 9} }; 
+
+### Zugriff auf Elemente
+Beispiel:
+ 
+    int[][] mat = new int [] { { 1,   0, 12, -1},
+                               { 7,  -3,  2,  5},
+                               { -5, -2,  2, -9} };
+
+Direktzugriff auf ein Element: mat[i][j], 0 <= i < 3 und 0 <= j < 4
+
+    mat[0][0]  mat[0][1]  mat[0][2]  mat[0][3]
+    mat[1][0]  mat[1][1]  mat[1][2]  mat[1][3]
+    mat[2][0]  mat[2][1]  mat[2][2]  mat[2][3]
+
+### Besonderheiten
+* jede Zeile als Array repräsentiert
+  - Zugriff auf das Array oder seine Elemente möglich
+* 2D Arrays sind Arrays von Arrays
+* können Zeilen mit unterschiedlicher Länge besitzen
+  - d.h. jede Zeile kann unterschiedlich viele Elemente enthalten
+
+Beispiel:
+
+    int[][] multiDim = new int[][] { {5 , 7},
+                                     {8 , 9, 10, 0},
+                                     {1},
+                                     {6 , 9} };
+
+## Drei- und höherdimensionale Arrays
