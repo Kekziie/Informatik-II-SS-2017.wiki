@@ -352,7 +352,7 @@ Um alle Elemente zu durchlaufen, werden häufig geschachtelte Schleifen verwende
 
 Beispiel:
 
-    int arr[][][] = new int [4][5][6];
+    int[][][] arr = new int [4][5][6];
 
     double sum = 0.0d;
 
