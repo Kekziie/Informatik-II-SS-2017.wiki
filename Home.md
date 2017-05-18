@@ -3,6 +3,14 @@ Welcome to the Informatik-II-SS-2017 wiki!
 Inhaltsverzeichnis
 * Algorithmus
 * Datentypen
+  - ganze Zahlen
+  - Gleitkommazahlen
+  - Wahrheitswerte (boolean)
+  - Zeichen (char)
+  - Strings
+  - Implizite Typkonvertierung
+  - Explizite Typkonvertierung
+  - Aufzählungstyp: enum
 * if/else
 * Java - Erste Schritte
   - Grundbegriffe
