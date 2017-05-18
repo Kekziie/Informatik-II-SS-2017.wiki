@@ -133,3 +133,29 @@ Beispiel:
     list = new int[3]
     list[0] = arg;      // ergibt Compiler-Fehler: arg besitzt keinen Wert
                           
+Verweis auf Speicherstellen
+* eine Array-Variable enthält nicht das Array selbst, sondern nur einen Verweis auf eine Stelle im Speicher, an der sich das eigentliche Array befindet
+  - Array-Variable hat immer eine feste Größe
+  - Array selbst kann mit beliebiger Größe angelegt werden
+  - Arrays können nicht dynamisch wachsen
+* Referenzvariablen: Variablen, die einen Zeiger auf ein Objekt enthalten
+
+### Zuweisungen
+
+    int[] list = new int[7];
+
+    list [5] = 12;
+------
+    int[] list;
+    int[] b = new int[12];
+
+    list = b; 
+
+Erläuterung:
+* mit Array-Variable list existiert ein Zeiger auf ein Array mit 7 Elementen
+* an das 6. Element des Arrays wird der Wert 12 zugewiesen
+---------
+* Zuweisung einer Array Variable an eine andere Array-Variable
+ -> beide Variablen verweisen auf dasselbe Array Objekt
+
+
