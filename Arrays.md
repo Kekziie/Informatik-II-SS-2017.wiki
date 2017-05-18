@@ -37,7 +37,20 @@ Reservieren des notwendigen Speichers (Festlegen der Länge)
 
 Erläuterung:
 * Erzeugung mittels Operator new
+* <Array-Variable>: Zeigervariable
+* <Laenge>: kann auch komplexer Ausdruck sein mit Ergebnis: ganze Zahl
+  - Arrays mit Länge 0 sind möglich
 
+Beispiel:
+
+    int laenge = 10;
+    int[]    a;
+    String[] s;
+
+    a = new int[5];
+    s = new String[laenge * 5 + 1];
+
+Hinweis: Typen müssen paarweise übereinstimmen!
     
 ### 3. Zugriff auf Elemente
 
@@ -60,3 +73,18 @@ Beispiel:
     price = prices[4 * a +7];  // komplexer Ausdruck als Index
 
     prices[5] = 2.3f           // Zuweisung eines Wertes
+
+fehlerhafter Zugriff:
+* zulässiger ganzzahliger Index: 0 <= Index-Wert < Array-Länge
+* bei Zugriff auf unzulässigem Index -> Programmabbruch mit Fehlermeldung
+
+### Länge eines Arrays
+gespeichert in Instanzvariable length
+
+Beispiel:
+
+    int[] a = new int[5];    // Array mit Länge 5 angelegt
+    int laenge = a.length;
+
+    a[laenge - 1] = 2;      // OK
+    a[laenge]     = 15;     // liefert Laufzeitfehler
