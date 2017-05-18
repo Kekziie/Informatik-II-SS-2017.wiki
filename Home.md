@@ -2,6 +2,7 @@ Welcome to the Informatik-II-SS-2017 wiki!
 
 Inhaltsverzeichnis
 * Algorithmus
+* Arrays
 * Datentypen
   - ganze Zahlen
   - Gleitkommazahlen
