@@ -195,3 +195,114 @@ Beispiel:
   - Typkonversion -> auf allgemeineren Datentyp
 
 Konvertierungsschema
+
+    byte -> short -> int 
+            char  -> int -> long -> float -> double
+
+    char/double/boolean ---> String
+  
+Besonderheiten:
+* Typkonversion zu String ist eigentlich keine implizite Typkonversion 
+* Reihenfolge der Operatoren muss beachtet werden
+
+Beispiel:
+
+    System.out.println(17 + " und " + 4); // Ausgabe liefert: 17 und 4
+    System.out.println(17 + 4 + " und "); // Ausgabe liefert: 21 und
+
+## Explizite Typkonvertierung (casting)
+Typkonvertierung mit Genauigkeitsverlust oder Bedeutungsänderung.
+* Umwandlung nicht in implizit möglich
+* vom Programmierer explizit vorgenommen
+* gewünschte Datentyp in Klammern dem Ausdruck vorangestellt
+
+Beispiel:
+
+    double x = 65.2d;
+    int    i = (int) (x / 3.0); // liefert Ergebnis 21
+    char   y = (char) (int) x;  // liefert Ergebnis 'A'
+
+Notiz: vorsichtig verwenden -> wenn möglich ganz vermeiden
+
+## Aufzählungstypen (Enumerationen)
+* Möglichkeit zur Definition neuer Datentypen und Klassen
+* Aufzählung enum ist ein Typ mit einer festgelegten Liste der möglichen Werte
+* Definition kann nicht innerhalb eines Unterprogramms erfolgen
+* sie kann außerhalb der main()-Routine platziert werden
+
+Allgemein:
+
+    enum <enum-Typ-Name> {<Werte-Liste>}
+
+Erläuterung:
+* <enum-Typ-Name>: beliebiger einfacher Bezeichner
+* <Werte-Liste>: jedes Element einfacher Bezeichner, Listenelemente durch Komma getrennt
+* Konvention: Werte der Aufzählung in Großbuchstaben geschrieben
+
+Beispiel: 
+
+    enum Season {SPRING, SUMMER, FALL, WINTER}
+
+Definition:
+* enum ist technisch gesehen eine Klasse
+* Werte einer enum-Variable sind technisch gesehen Objekte
+* als Objekte können sie Unterprogramme oder Funktionen enthalten, die auf Objekte des Typs enum ausgeführt werden können
+
+Beispiel 1:
+
+    enum Day {SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY};
+      // Definition des enum-Typs Day außerhalb der Methode
+
+    public static void main (String[] args) {
+
+                Day day;
+                day = Day.SUNDAY    // Zuweisung kann nur die in der Typdeklaration definierten Werte verwenden
+                System.out.println("Tag: " + dy + " ist der " + (day.ordinal()+1) + ". Tag der Woche");
+
+    } // end main
+
+Beispiel 2: Aufzählung in switch-Anweisung
+
+     enum Season {SPRING, SUMMER, FALL, WINTER};
+
+     ...
+     Season currentSeason = Season.FALL;
+     switch (currentSeason) {
+        case WINTER:                        //  (nicht Season.WINTER!)
+           System.out.println("December, January, February");
+        case SPRING:
+           System.out.println("March, April, May");
+        case SUMMER:
+           System.out.println("June, July, August");
+        case FALL:
+           System.out.println("September, October, November");
+           break;
+    }
+
+Hinweis: Hier werden die Werte des Aufzählungstyps in den case labels nicht mittels <Variablen-Name> und Selektor . angesprochen!!
+
+Zählschleifen auf Aufzählungsmengen <enum-Typ>
+
+    for (<enum-Typ-Name> <Variable>:
+         <enum-Typ-Name>.values() )
+      <Anweisung>;
+
+    for (<enum-Typ-Name> <Variable> : <enum-Typ-Name>.values() ) {
+      <Anweisungen>;
+    }
+
+Erläuterung:
+* <Variable> : lokal in der for-Schleife definiert (vom Typ <enum-Typ-Name>)
+* <enum-Typ-Name>.values() : Funktion, die eine Liste der Werte der Aufzählung liefert
+* values() ist eine statische Klassenfunktion von enum
+
+Beispiel:
+
+    enum Day {MON, TUE, WED, THU, FRI, SAT, SUN};
+
+    ... 
+    for (day d : Day.values() )
+      System.out.println (d + " ist der " + (d.ordinal()+1) + ". Tag der Woche");
+           // liefert Ergebnis: MON ist der 1. Tag der Woche
+           //                   TUE ist der 2. Tag der Woche 
+           //                   usw.
