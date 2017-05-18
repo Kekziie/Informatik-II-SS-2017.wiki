@@ -158,4 +158,73 @@ Erläuterung:
 * Zuweisung einer Array Variable an eine andere Array-Variable
  -> beide Variablen verweisen auf dasselbe Array Objekt
 
+## Arrays mit Schleifen
+### Arrays und for-Schleife
 
+    <Datentyp>[] arr = new <Datentyp>[<Integer-Ausdruck>];
+
+    ...          // notwendige Initialisierung
+    for (int i = 0; i < arr.length; i++) { 
+    ...         // Verarbeitung des Elements arr[i]
+    }
+
+schematischer Ablauf:
+* Index-Variable wird mit 0 initialisiert
+  - Arrays beginnen stets mit Index 0
+  - Array-Variable wird hier mit arr bezeichnet
+* Array hat feste Länge
+  - mit Instanzvariable .length abgelesen
+* letztes Element des Array steht an Position arr.length - 1
+* Elemente des Arrays werden nacheinander sequentiell durchlaufen
+
+### Standardberechnungen von Arrays
+Summation von Elementen (Addition aller Werte in einem Array)
+
+    double sum = 0;
+    for (int i = 0; i < arr.length; i++) { 
+       sum = sum + arr[i];
+    }
+
+Zählen von Elementen (zählen aller Elemente mit negativen Wert -> wenn neg. Wert auf Null setzen)
+
+    int count = 0;
+    for (int i = 0; i < arr.length; i++) { 
+       if (arr[i] < 0.0) {
+          arr[i] = 0.0;
+          count++;
+       }
+    }
+
+Zählen von Elementen (zählen aller Paare benachbarter Elemente mit gleichem Wert)
+
+    int count = 0;
+    for (int i = 0; i < arr.length; i++) { 
+        if (arr[i] == arr[i+1]) {
+           count++;
+        }
+    }
+
+Finden des größten Elements
+
+    double maxVal = arr[0];
+    for (int i = 0; i < arr.length; i++) { 
+       if (arr[i] > maxVal)
+          maxVal = arr[i];
+    }
+
+Kopieren eines Arrays
+
+    double[] B = new double[arr.length];
+    for (int i = 0; i < arr.length; i++) { 
+        B[i] = arr[i];
+    }
+-----------------------------
+    double[] B = new double[arr.length];
+    System.arraycopy(arr, 0, B, 0, arr.length);
+
+Hinweis: Java biete eine vordefinierte Funktion, die in der Klasse System deklariert ist und für beliebigen Objekte deren Element kopiert.
+
+    public static void arraycopy (Object sourceArray, int SourceStartIndex, 
+                                  Object destArray, int destStartIndex, int count)
+
+### for-each Schleifen für Arrays
