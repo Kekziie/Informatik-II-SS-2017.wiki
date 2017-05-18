@@ -160,13 +160,38 @@ geg,:
 
     String s1, s2;
     int j, k;
+    char c;
 
-    String 
-    s1.equals(s2),            // boolesche Funktion (true: wenn s1 exakt gleich wie s2, sonst false)
-    s1.equalsIgnoreCase(s2),  // boolesche Funktion (Funktion siehe oben, Groß-/Kleinschreibung gleichwertig)
-    s1.length(),              // liefert Ergebnis vom Typ int mit Anzahl der Zeichen in s1
-    s1.charAt(k),             // liefert Ergebnis vom Typ char, entspricht Zeichen an der k-ten Position von s1
-    s1.substring(j, k)        // liefert Ergebnis vom Typ String, String enthält Zeichen von den Position j,j+1 ... k-1
+    s1.equals(s2);            // boolesche Funktion (true: wenn s1 exakt gleich wie s2, sonst false)
+    s1.equalsIgnoreCase(s2);  // boolesche Funktion (Funktion siehe oben, Groß-/Kleinschreibung gleichwertig)
+    s1.length();              // liefert Ergebnis vom Typ int mit Anzahl der Zeichen in s1
+    s1.charAt(k);             // liefert Ergebnis vom Typ char, entspricht Zeichen an der k-ten Position von s1
+    s1.substring(j, k);       // liefert Ergebnis vom Typ String, String enthält Zeichen von den Position j,j+1 ... k-1
+                              // k wird nicht gelesen
+    s1.indexOf(s2);           // liefert Ergebnis vom Typ int 
+                              // wenn s2 Substring von s1 -> liefert Position des Substrings in s1, sonst -1
+    s1.indexOf(c);            // suche nach Zeichen c in s1
+    s1.indexOf(c,k);          // suche nach Zeichen c in s1 ab Position k in s1
+    s1.toUpperCase();
+    s1.toLowerCase();         // liefert Ergebnis vom Typ String 
+                              // wie s1 im Zeichen konvertiert wurde, die nicht der Zeichenform des Ziels entsprechen
+    s1.trim();                // liefert Ergebnis vom Typ String,
+                              // neue Zeichenkette, bei der alle leer-druckenden Zeichen (z.B. Leertaste) entfernt wurden
+    
+Beispiel:
 
+    String a = "text",
+           b = "text";
+    String c = new String("text"); // generiert ein neues Objekt vom Typ String
 
+    System.out.println(a == b);       // Ausgabe liefert true
+    System.out.println(a.equals(b));  // Ausgabe liefert true
+    System.out.println(a == c);       // Ausgabe liefert false
+    System.out.println(a.equals(b));  // Ausgabe liefert true
 
+## Implizite Typkonvertieung
+* Operatoren lassen sich nicht nur auf Operanden des selben Datentyps verwenden
+  - werden typkompatible Operanden durch Operator verknüpft -> implizite Datentyp-Anpassung
+  - Typkonversion -> auf allgemeineren Datentyp
+
+Konvertierungsschema
