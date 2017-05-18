@@ -158,6 +158,20 @@ Erläuterung:
 * Zuweisung einer Array Variable an eine andere Array-Variable
  -> beide Variablen verweisen auf dasselbe Array Objekt
 
+### Default-Initialisierung von Elementen
+Mit der Allokation eines Arrays mit einer definierten Anzahl von Elementen werden diese implizit mit einem Default Wert initialisiert.
+
+* Datentyp -> Standardwert
+* byte -> (byte) 0
+* short -> (short) 0
+* int -> 0
+* long -> 0L
+* float -> 0.0f
+* double -> 0.0d
+* char -> (char) 0
+* boolean -> false
+* Referenzdatentyp -> null 
+
 ## Arrays mit Schleifen
 ### Arrays und for-Schleife
 
@@ -313,3 +327,41 @@ Beispiel:
                                      {6 , 9} };
 
 ## Drei- und höherdimensionale Arrays
+### Deklaration
+
+    int[][][] cube;
+
+Folge von eckigen Klammern entsprechen der Dimension
+
+Beispiel: Dimension 5
+
+     int[][][][][] structure;
+
+#### Generierung eines Datenobjekts
+
+    cube = new int [3][4][3];
+
+Hinweis: Ohne explizite Zuweisung von Werten werden die Elemente mit default Werten (hier:0) initialisiert
+
+    structure = new int[3][4][3][][]
+
+Erläuterung: Es werden Zeigervariablen generiert, die letzten Dimensionen werden hier noch nicht angelegt
+
+### Standardberechnungen
+Um alle Elemente zu durchlaufen, werden häufig geschachtelte Schleifen verwendet
+
+Beispiel:
+
+    int arr[][][] = new int [4][5][6];
+
+    double sum = 0.0d;
+
+    for (int i = 0; i < 4; i++) {
+       for (int j = 0; j < 5; j++) {
+          for (int k = 0; k < 6; k++) {  // Achtung: Array-Länge
+
+              // Achtung: Index-Variablen in der richtigen Reihenfolge
+              sum += arr[i][j][k];
+          }
+       }
+    }
