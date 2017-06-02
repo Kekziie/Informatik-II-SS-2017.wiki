@@ -42,3 +42,62 @@ Kommentare müssen über die Wirkung von Unterprogrammen und Benutzung von Param
   - Funktionen
 
 ## Definition von Unterprogrammen
+* jedes Unterprogramm muss innerhalb einer Klasse definiert werden
+* Ziel:
+  - Gruppierungen von zusammengehörigen Unterprogrammen/ Variablen in Klassen zur besseren Strukturierung
+  - objektorientierte Sprache,  (Unterprogramm = Methoden) definieren Verhalten und beschreiben Zustand von Objekten
+
+## Struktur
+Allgemeine Form einer Unterprogramm-Definition
+
+    <Modifizierer>
+        <Rueckgabe-Datentyp> <Unterprogramm-Name> (<Parameter-Liste>) {
+        <Anweisungen>               // Rumpf des Unterprogramms
+        }
+
+Beschreibung:
+* <Modifizierer>: 
+  - können zu Beginn der Definition auftreten
+  - können leer bleiben
+  - legen Zugriff auf Unterprogramm fest
+* <Rueckgabe-Datentyp>:
+  - legt Datentyp fest, den das Unterprogramm als Ergebnis liefert
+  - kein Ergebniswert -> Anzeige durch void (in imperative Programmierung: Bezeichnung dieses Unterprogramms als Prozedur)
+  - Ergebniswert -> Schlüsselwort des Datentypes (Unterprogramm mit Resultat bezeichnet als Funktion)
+
+Beispiel: main-Methode
+
+    public static void main(String[] args) { ... }
+
+Beschreibung:
+* <Modifizierer>: public und static
+  - public regelt, wer Methode aufrufen darf
+  - static regelt, ob die Methode an eine Instanz der Klasse/ an die Klasse selbst gebunden ist
+* <Rueckgabe-Datentyp>: void
+  - leer, d.h. es wird kein Ergebnis geliefert
+* <(Unter-)Programm-Name>: main
+* <Parameter-Liste>: String[]
+  - ein Argument: Arraytyp String[] mit dem Bezeichner args
+
+### Parameter-Liste
+* Unterprogrammparameter werden syntaktisch stets durch die "()" identifiziert
+* Parameter-Liste kann
+  - leer sein ( Unterprogramm enthält keine Eingabe), oder
+  - eine oder
+  - mehrer Parameterdeklarationen besitzen
+
+Form einer Parameterdeklaration:
+
+    <Typ> <Parameter-Name>
+
+* mehrere Deklarationen werden jeweils einzeln definiert, durch Komma getrennt
+* Zusammenfassungen sind nicht erlaubt!
+
+Beispiel: 2 Parameter vom Typ double + 1 Parameter vom Typ int
+
+    ... (double x, double y, int a) { ... }
+
+nicht erlaubt:
+
+    ... (double x,y, int a) { ... }
+
