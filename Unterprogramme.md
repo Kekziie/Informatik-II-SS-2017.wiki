@@ -179,3 +179,68 @@ Hinweis:
          <Anweisungen>
        }   // Unterprogramm (Methode) mit Anweisungen mit Ergebniswert vom Typ int
     }
+
+# Parameterübergabe
+## Mechanismen
+* bisherige Varianten:
+  - mit Eingabe
+  - ohne Eingabe
+* Stellen, an denen die Parameter im Rumpf des Unterprogramms verwendet werden, dienen als Platzhalter für konkrete Werte
+* beim Aufruf zur Verwendung der Methode mit aktuellen Werten belegt (Parameter-Substitution)
+* erfolgt wie bei einer Initialisierung lokaler Variablen mit Anfangswerten
+* Parameterübergabe erfolgt beim Aufruf der Methode
+
+### Abarbeitung des Methodenaufrufs
+1.) aktuelle Parameter werden der Reihe nach ausgewertet
+  - Parameter können Variablen, Konstanten oder Ergebnisse der Auswertung von Ausdrücken sein
+2.) berechnete Parameterwerte werden den formalen Parametern zugewiesen  
+  - wichtig: Datentypen müssen kompatibel sein
+3.) Rumpf der aufgerufenen Methode wird ausgeführt
+  - Block mit Anweisungen an Aufrufstelle in Programmablauf eingeschoben
+4.) Ausführung des Methoden-Rumpfes liefert entweder:
+  - kein Ergebniswert (void) oder
+  - sie liefert ein Ergebniswert (<Rueckgabe-Datentyp>)
+  - Rückgabe durch Steueranweisung return definiert
+5.) Ergebniswert kann an Aufrufstelle in:
+  - einer Zuweisung oder
+  - einem Ausdruck verwendet werden
+
+Beispiel:
+für 4.
+
+    static double readPosFloat(int counter) {
+        double length;
+        length = 4;
+        ...
+        return length;
+    }
+
+für 5.
+
+     val = scan.next.Double();
+     hyp = sin(ang) * sin(ang) + cos(ang) * cos(ang);
+
+### Substitutionsregel
+Möglichkeiten der Parameterübergabe:
+* Wertübergabe ("call-by-value")
+* Referenzübergabe ("call-by-reference")
+
+### Werte
+* Variablen (/Konstanten) der einfachen Datentypen assoziieren mittels ihrer Namen direkt den Wert
+* Wert ist im Speicher abgelegt
+* Speicheradresse der Variable ist in Java nicht zugreifbar
+
+### Adressen (Zeiger) bei Arrays
+* Array-Variable ist eine Referenz- oder Zeigervariable
+* enthält nur die Adresse des Speichersegments, an der das Datenfeld beginnt, nach expliziten Reservierung
+* Speicherplatz für Referenzvariable wird in Java angefordert mit Operator: new
+* Aufsuchen eines adressierten Datenobjekts nennt man De-Referenzierung
+
+###  Werübergabe ("call-by-value")
+* bei Werteübergabe werden die Werte der aktuellen Parameter in die Platzhalter der formalen Parameter kopiert
+* Java verwendet call-by-value Mechanismus:
+  - Werte der aktuellen Parameter werden nach deren Auswertung an die Platzhalter im aufgerufenen Unterprogramm kopiert
+* wichtige Eigenschaften: 
+  - alle Änderungen der Variablen innerhalb des Unterprogramms für das aufrufende Programm verborgen
+  - Rückgabewert wird nur nach außen geliefert
+
