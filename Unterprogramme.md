@@ -101,3 +101,31 @@ nicht erlaubt:
 
     ... (double x,y, int a) { ... }
 
+### Rumpf
+* ein Rumpf besteht aus:
+  - Deklaration lokaler Variablen und Konstanten (vor ersten Anwendung initialisiert)
+  - formale Parameter werden wie lokale Variablen verwendet
+  - Initialisierung dieser Größen mit Werten erfolgt durch Übergabe aktueller Parameter
+* Anweisungen legen Funktionalität fest
+* Anweisungen: 
+  - Einzelanweisungen
+  - zusammengesetzte Anweisungen
+  - Wiederholungsanweisungen
+  - Programmverzweigungen
+  - Aufrufe von Unterprogramme
+
+Beispiele: Deklaration
+
+playGame: Unterprogramm ohne Parameter und ohne Rückgabewert
+
+    public static void playGame() { ... }
+
+getNextNumber: Unterprogramm mit einem Parameter number vom Typ int und Rückgabewert vom Typ int, kein <Modifizierer>
+
+    int getNextNumber(int number) { ... }
+
+lessThan: Unterprogramm 2 Parameter x und y jeweils vom Typ double, Rückgabewert vom Typ boolean
+
+    static boolean lessThan(double x, double y) { ... }
+
+### Modifizierer
