@@ -129,3 +129,53 @@ lessThan: Unterprogramm 2 Parameter x und y jeweils vom Typ double, Rückgabewer
     static boolean lessThan(double x, double y) { ... }
 
 ### Modifizierer
+* Unterprogramme definieren Methoden, mit denen der Zustand von Objekten verändert/angezeigt werden kann
+* Modifizierer legen Eigenschaften der Unterprogramme fest:
+  - wo sie aufgerufen werden können 
+  - ob sie mehrfach mit der Instanz einer Klasse existieren oder
+  - durch die Klassendefinition existieren
+
+Beispiele:
+* public/ private
+  - spezifizieren Zugriff für die Funktion/Methode
+  - public: Unterprogramm von überall aufrufbar, auch außerhalb der Klasse in der es definiert wurde
+  - private: Methode nur innerhalb der Klasse aufrufbar
+
+### Aufruf Unterprogramm
+Aufruf aus derselben Klasse:
+
+    <Unterprogramm-Name>(<Parameter>)
+
+Aufruf außerhalb der Klasse:
+
+    <Klassen-Name>.<Unterprogramm-Name>(<Parameter>)
+
+Hinweis:
+* Liste der Parameter kann leer sein
+* Klammern müssen sowohl bei der Deklaration als auch beim Aufruf angegeben werden
+* Bsp. siehe oben playGame()
+
+### Wo wird ein Unterprogramm definiert?
+1.) in der selben Klasse wie die main() Methode definiert werden
+2.) kann nicht innerhalb von main() oder anderen Funktionen definiert werden
+
+Hinweis:
+* Blöcke {...} dürfen innerhalb von Funktionen oder anderen einfachen Blöcken definiert werden (auch mehrfach verschachtelt)
+* Reihenfolge der Definition von Funktionen ist beliebig
+
+## Allgemeiner Aufbau
+
+    import ... ; // Funktionen und Variablen externer Klassen
+                 // die hier verwendet werden sollen
+
+    public class <Klassen-Name> {         // Klasse (Dateiname: <Klassen-Name>.java enthält Methode/Variablen)
+       public static void main(String[] args) {
+         <Anweisungen>
+       }   // main() Methode: enthält das "Hauptprogramm" mit Anweisungen
+       static void <Name-1>(...) {
+         <Anweisungen>
+       }   // Unterprogramm (Methode) mit Anweisungen ohne Ergebniswert
+       static int <Name-2>(...) {
+         <Anweisungen>
+       }   // Unterprogramm (Methode) mit Anweisungen mit Ergebniswert vom Typ int
+    }
