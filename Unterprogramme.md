@@ -244,3 +244,11 @@ Möglichkeiten der Parameterübergabe:
   - alle Änderungen der Variablen innerhalb des Unterprogramms für das aufrufende Programm verborgen
   - Rückgabewert wird nur nach außen geliefert
 
+### Referenz- /Adressübergabe ("call-by-reference")
+* Adressen der aktuellen Parameter an die formalen Parameter gebunden
+* im Rumpf der Methode wird eine Referenz auf den Wert des aktuellen Parameters benutzt
+* Methode kann dadurch die Werte der übergebenen Variablen ändern
+* Vorteile:
+  - durch Verwendung einer Adresse der zugreifbaren Objekte wird u.U. Aufwand reduziert -> Effizienz erhöht
+  - gerade bei großen Datenmengen müssen sonst alle Daten bei der Übergabe zunächst kopiert werden
+
