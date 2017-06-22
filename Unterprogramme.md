@@ -293,4 +293,26 @@ Beispiel:
   -> globale Variablen der Klasse
 * Festlegung der Eigenschaften von Klassen-Variablen durch Modifizierer
 _______________________________
-*
+* static: 
+  - Klassen-Variable existiert so lange, wie die Klasse ausgeführt wird
+  - d.h. solange Speicher allokiert ist
+* public:
+  - Inhalt der Klassen-Variable ist auch von einer Methode in einer anderen Klasse aus lesbar/ änderbar
+* private:
+  - Inhalt der Klassen-Variable ist nur innerhalb derselben Klasse aus lesbar/veränderbar
+________________________________
+* Klassen-Variable werden bei der Deklaration automatisch mit einem default-Wert initialisiert
+* Klasse definiert sog. Namensraum:
+
+Zugriff aus einer Methode innerhalb der Klasse
+
+    <Variablen-Name>
+
+Zugriff aus einer Methode außerhalb der Klasse (wenn Variable nicht als private deklariert)
+
+    <Klassen-Name>.<Variablen-Name>
+
+* Variablen, die außerhalb einer Methode deklariert werden, sind aus Sicht eines Unterprogramms global
+  - da nicht lokal im Block des Unterprogramms deklariert
+
+### Statische Methoden und Variablen
