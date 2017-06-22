@@ -252,3 +252,45 @@ Möglichkeiten der Parameterübergabe:
   - durch Verwendung einer Adresse der zugreifbaren Objekte wird u.U. Aufwand reduziert -> Effizienz erhöht
   - gerade bei großen Datenmengen müssen sonst alle Daten bei der Übergabe zunächst kopiert werden
 
+## Gültigkeitsbereiche und Zugriffe
+
+### lokale Variablen und Klassen-Variablen
+* Variablen können innerhalb einer Methode (Unterprogramm) deklariert werden
+  - nur innerhalb des umschließenden Blocks gültig/ zugreifbar
+* lokale Variablen müssen explizit mit einem Wert initialisiert werden
+
+### Klassen-Variable
+* Java Programme sind in Form von Klassen aufgebaut und strukturiert
+* man kann Variablen als Teil einer Klasse deklarieren -> Klassen-Variablen
+
+Beispiel:
+
+    public class <Klassen-Name> {
+
+        // Klassen-Variablen
+        // im Block der Klasse definiert/ aus der Methode heraus zugreifbar
+        static String usersName;
+        public static int numberOfPlayers;
+        private static double velocity,
+                              time;
+
+        public static void main(...) {
+               ...
+        }
+
+        static double <Methoden-Name>(...) {
+               ...
+        }
+    }
+
+### Deklaration, Zugriff und Gültigkeitsbereich
+* Deklaration einer Klassen-Variable analog zu lokalen Variablen
+* Klassen-Variablen können statisch/ nicht-statisch sein
+  - statische Klassen-Variablen gehören zu der Klasse, in der sie deklariert wurden
+  - existieren, solange ein Programm ausgeführt wird
+  - Inhalt (Wert) einer statische Klassen-Variable kann von jeder Methode (Unterprogramm) der Klasse gelesen/ verändert werden
+  - statische Klassen-Variablen werden von allen (staitschen) UNterprgrammen der Klasse gemeinsam verwendet
+  -> globale Variablen der Klasse
+* Festlegung der Eigenschaften von Klassen-Variablen durch Modifizierer
+_______________________________
+*
