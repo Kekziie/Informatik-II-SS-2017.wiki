@@ -28,5 +28,6 @@ Inhaltsverzeichnis
   - Blöcke
   - Programm-Verzweigungen
 * Schleifen
+* strukturierte Programmierung
 * switch
 * Unterprogramme
