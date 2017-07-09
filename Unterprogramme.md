@@ -502,3 +502,42 @@ Beispiel:
          }
          return (-1);  // Element nicht gefunden
     }
+
+### Ergebnisse
+* bei manchen Unterprogrammen ist man nur an der Ausführung des Rumpfes interessiert
+  - nicht speziell an Ergebniswerte
+* in solchen Fällen <Rueckgabe-Datentyp> void angegeben
+  - der <Ausdruck> in return-Anweisung muss entfallen oder
+  - return-Anweisung entfällt insgesamt
+
+### Vorsicht mit Seiteneffekten
+* Unterprogramm können Einfluss auf Zustand des Objekts/ Klasse nehmen
+* Einflüsse über Ein- und Ausgabeparameter
+
+1) Wird aus einer Methode auf (staische) Klassen-Variablen zugegriffen und deren Wert verändert, dann bleiben deren Änderungen auch anch der Termination der Methode für das Gesamtprogramm weiterhin sichtbar
+
+2) Erhält ein Unterprogramm eine Zeiger-(Referenz-) Variable als Parameter, so kann das Unterprogramm durch Änderung der über die Zeiger-Variable referenzierte Speicherinhalte ebenfalls Seiteneffekte erzielen
+
+Vorsicht:
+* Seiteneffekte vom ersten Typ sollen sehr gut dokumentiert sein, denn man sieht sie dem Unterprogramm nicht an
+* unter Umständen können kaum vorhersehbare Effekte auftreten
+
+Beispiel:
+    public class TestClass {
+         static int number;
+
+         public static void main(String[] args) {
+              number = 1;
+ 
+              System.out.println(number); // Ergebnis: 1
+              sideEffect();
+              System.out.println(number); // Ergebnis: 5
+         } 
+         static void sideEffect() {
+              number = 5;
+         }
+    }
+
+Bemerkung:
+* aus Sicht von main() ist anhand des Aufrufs von sideEffect() nicht ersichtlich, dass number verändert wird
+* Seiteneffekte können in komplexen Programmen zu Problemen führen, da etwaige Fehler hierbei nur schwer zu finden sind
