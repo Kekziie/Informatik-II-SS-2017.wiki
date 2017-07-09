@@ -412,3 +412,61 @@ oder alle:
 ### Lebensdauer von Variablen
 * dynamische Eigenschaft von Variablen
   - hängt vom Programmablauf ab
+
+Programmstart:
+* Klassen-Variablen werden zu Beginn der Programmausführung angelegt
+  -  Speicherplatz wird reserviert
+* Zuweisung eines default-Wert
+* nach Beendigung des Programms werden Variablen vernichtet
+
+Aufruf eines Unterprorgramms (Methode):
+* Anlegung formaler Parameter
+* Wert der formalen Parameter ist gleich dem Wert der korrespondierenden aktuellen Parameter
+* bei Ausführung eines Unterprogramms werden ihre Anweisungen ausgeführt
+* lokale Variablen werden bei Deklaration angelegt, deren Initialwert ist undefiniert oder muss explizit zugewiesen werden
+* bei Beendigung des Unterprogramms werden formale Parameter und ihre Inhalte vernichtet
+
+### Unterprogrammaufrufe
+* Anzahl der aktuellen Parameter beim Aufruf immer genau mit der Liste der formalen Parameter übereinstimmen
+* in Java können u.U. bei verschiedenen Aufrufen eines Unterprogramms eine unterschiedliche Anzahl von aktuellen Parametern angegeben werden
+
+Format und Verwendung:
+
+Syntax für variable Parametermengen (Bsp.)
+    public static double average (double... numbers) {
+
+Hinweis: "..." (nach dem Datentyp) bedeutet, dass beim Aufruf des Unterprogramms eine beliebige Anzahl von Parameter des angegebenen Typs übergeben werden können
+
+Beispiele
+    average(3.14, 2.45, 3.2)
+    average(0.485)
+    average() // legaler Aufruf
+    average(1, 2, 3, 4)  // legaler Aufruf mit automatischer Typenkonvertierung
+
+Ausführung:
+* alle aktuellen Parameter, die mit dem Datentyp des "variable arity" Parameters korrespondieren, werden in einem Array zusammengefasst
+* Array wird an Unterprogramm übergeben
+* Konsequenz:
+  - die <Datentyp> ...-Parameterliste wird in dem Unterprogramm (Methode) als gewöhnlicher Parameter vom Typ <Datentyp>[] behandelt
+  - die Länge des Arrays gibt an, wie viele aktuelle Parameter übergeben wurden
+
+Beispiel: 
+    public static double average(double... numbers) {
+         double sum;
+
+         sum = 0.0;
+         for (int i = 0; i < numbers.length; i++)
+               sum = sum + numbers[i];
+        return (sum / numbers.length);
+    } 
+
+Hinweise:
+* die ...-Parameterliste kann nur als letzter formaler Parameter in der Definition eines Unterprogramms angegeben werden
+* anstelle der Liste individueller Argumente kann auch ein Array übergeben werden
+
+Beispiel:
+    double[] salesData;
+
+    av = average(salesData); // Mittelwert der Array Elemente
+
+### Rückgabewerte
