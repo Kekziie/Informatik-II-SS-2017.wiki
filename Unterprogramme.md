@@ -364,3 +364,51 @@ Sie werden innerhalb eines Unterprogramms definiert. Die Deklaration innerhalb e
 * Zugriff: nur innerhalb des jeweiligen Unterprogramms oder in der main(...)
 
 Beispiel:
+    static double readPosFloat(int counter) {
+         double length;  // local variable
+         ...
+         length = sc.nextDouble();
+         ...
+    }
+
+Einordnung: Lokale Variablen sind nicht-statische Variablen, da sie jeweils beim Aufruf einer Funktion neu instanziiert und nach Beendigung der Ausführung zerstört werden
+
+### Globale Variablen
+Sie werden außerhalb aller Unterprogramme definiert.
+* Deklaration erfolgt innerhalb der Klasse
+* Lebenszeit: Variablen mit einem eindeutigen Namen existiert einmal pro Klasse während der gesamten Ausführungszeit des Programms, solange Variable durch die Deklaration mit Modifizierer static erzeugt wird (-> statische Variable)
+* Zugriff: vom jedem Unter- / Hauptprogramm auf Variable zugreifbar
+* Änderung des Wertes wirkt sich auf alle Unterprogramme aus, in denen die Variable verwendet wird
+
+Beispiel:
+    public class Program {
+         static int counter = 0;  // globale Variable
+
+         public static void main(String[] args) {
+              int var = 5;  // lokale Variable
+              ...
+              counter = counter + 1;
+              ...
+         }
+    }
+
+### Verwendung statischer Variablen anderer Klassen
+* wie beim Import von Funktionen
+  - mit Hilfe der Hierarchie kann über ihre jeweilige Namen zugegriffen werden
+
+Beispiel: Systemausgabe
+
+Auswahl mit Selektoren
+    java.lang.System.out.<...>;
+
+Importieren (import) von (statischen) Funktionen aus Paketen/ Klassen
+
+individuell:
+    import static java.lang.System.*;
+
+oder alle:
+    import static java.lang.*;
+
+### Lebensdauer von Variablen
+* dynamische Eigenschaft von Variablen
+  - hängt vom Programmablauf ab
