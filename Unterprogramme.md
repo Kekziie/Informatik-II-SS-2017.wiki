@@ -470,3 +470,35 @@ Beispiel:
     av = average(salesData); // Mittelwert der Array Elemente
 
 ### Rückgabewerte
+Funktionen - Unterprogramme mit Rückgabewert
+
+Schema:
+    static <Rueckgabe-Datentyp> <Name>(<Parameterliste>) {
+         <Anweisungen>
+         return <Ausdruck>;
+    }
+
+Unterprogramm veranlasst die Rückgabe eines Ergebniswertes an die aufrufende Umgebung mittels return-Anwesiung
+    return <Ausdruck>;
+
+Hinweis:
+* Datentyp vom <Ausdruck> muss zum <Rueckgabe-Datentyp> des Unterprogramms kompatibel sein
+* ggf. erfolgt eine explizite Datentypanpassung
+* <Datentyp> können beliebige Java-Typen sein
+
+### Termination
+* Ausführung einer return-Anweisung bewrikt die sofortige Termination der Unterprogramm-Ausführung und die unmittelbare Rückkehr zur Aufrufstelle
+* es können return-Anweisungen an verschiedenen Stellen im Rumpf auftreten
+* das Ergebnis einer Funktion kann:
+  - an eine Variable zugewiesen werden
+  - in einem Ausdruck weiter verwendet werden
+  - direkt als Parameter für ein (anderes) Unterprogramm genutzt werden
+
+Beispiel: 
+    static int match(int[] arr, int elem) {
+         for (int i = 0; i < arr.length; i++) {
+           if (elem == arr[i])
+               return (i);  // Element mit vorhandenen Index
+         }
+         return (-1);  // Element nicht gefunden
+    }
