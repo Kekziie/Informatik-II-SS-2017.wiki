@@ -252,7 +252,7 @@ Möglichkeiten der Parameterübergabe:
   - durch Verwendung einer Adresse der zugreifbaren Objekte wird u.U. Aufwand reduziert -> Effizienz erhöht
   - gerade bei großen Datenmengen müssen sonst alle Daten bei der Übergabe zunächst kopiert werden
 
-## Gültigkeitsbereiche und Zugriffe
+# Gültigkeitsbereiche und Zugriffe
 
 ### lokale Variablen und Klassen-Variablen
 * Variablen können innerhalb einer Methode (Unterprogramm) deklariert werden
