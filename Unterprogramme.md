@@ -316,3 +316,51 @@ Zugriff aus einer Methode außerhalb der Klasse (wenn Variable nicht als private
   - da nicht lokal im Block des Unterprogramms deklariert
 
 ### Statische Methoden und Variablen
+* bisher verwendete Programm verwenden statische Unterprogramme (Methoden)
+* Methode können von jeder Stelle der main(...) oder anderen Unterprogrammen (Funktionen) aufgerufen werden
+ 
+Beispiel:
+    public class Programm {
+         public static void main(String[] arg) {
+              ...
+              a = readPosFloat(1);
+              ...
+              hypotenuse1 = computeRectTriangleHypotenuse(a,b);
+         }
+         static double readPosFloat(int counter) {
+              ...
+         }
+         static double computeRectTriangleHypotenuse(double length1, double length2) {
+              ...
+         }
+    }
+
+### Verwendung statischer Methoden anderer Klassen
+* in objektorientierter Programmierung können durch Klassenbildung und Definition von Paketen große Bibliotheken entwickelt werden
+  - verschieden Methoden und Eigenschaften gruppiert
+* auf Elemente kann über ihre jeweiligen Namen in der Hierarchie zugegriffen werden
+* Import-Anweisungen
+  - Klassen- / Funktionsnamen im Namensraum der aufrufenden Klasse bekannt gemacht
+  - dient zur Vereinfachung der Struktur
+
+Beispiel: Mathematische Funktion
+
+Auswahl mit Selektoren "."
+    a = java.lang.Math.cos(...);
+
+Importieren (import) von Funktionen aus Paketen und Klassen:
+
+individuell:
+    import static java.lang.Math.cos;
+
+oder alle:
+    import static java.lang.Math.*;
+
+## Variablen in Einzelprogrammen
+
+### Lokale Variablen
+Sie werden innerhalb eines Unterprogramms definiert. Die Deklaration innerhalb einzelner Blöcke möglich.
+* Lebenszeit: während der Laufzeit des Unterprogramms/ Blocks, in dem die Variable gültig ist, kann auf Variable zugegriffen werden
+* Zugriff: nur innerhalb des jeweiligen Unterprogramms oder in der main(...)
+
+Beispiel:
